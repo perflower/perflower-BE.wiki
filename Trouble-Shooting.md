@@ -16,4 +16,6 @@ HTTP 프로토콜은 서버에서 브라우저로 데이터를 전송할 때 데
 첫번째로 AWS ELB를 활용해서 HTTPS 적용하여 데이터의 보안 문제를 해결하였습니다.
 두번째로 Nginx로 리버스 프록시 서버를 둠으로 내부 서버 접근에 대한 보안에 안정성을 높혔습니다.
 
+자료) nginx.conf 설정
+
 ![Nginx img3](https://user-images.githubusercontent.com/89950049/152673700-3efb9c1a-c6d7-46ae-81c0-7d6cde480884.png)
