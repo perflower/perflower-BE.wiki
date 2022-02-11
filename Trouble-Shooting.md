@@ -19,3 +19,9 @@ HTTP 프로토콜은 서버에서 브라우저로 데이터를 전송할 때 데
 자료) nginx.conf 설정
 
 ![Nginx img3](https://user-images.githubusercontent.com/89950049/152673700-3efb9c1a-c6d7-46ae-81c0-7d6cde480884.png)
+
+### 3. 악의적인 외부 트래픽 차단
+limit_req_zone $binary_remote_addr zone=name:10m rate=100r/s;(10m : 160,000 ip주소 저장가능, 100r/s : 초당 100 request)
+![nginx limit req](https://user-images.githubusercontent.com/93527060/153523365-ebff3cb1-b976-4a08-a1a6-1b0d122c8e4f.JPG)
+
+
