@@ -53,3 +53,5 @@ https://bactoria.github.io/2020/01/19/Nginx%EC%9D%98-limit_req-%EB%AA%A8%EB%93%8
 Express용 기본 속도 제한 미들웨어인 express-rate-limit을 사용한다. <br> 우리는 1초에 15회로 제한하였다. <br>추후 nginx limit_req와 맞추면 좋을 것으로 생각된다.<br>
 ![expressratelimit](https://user-images.githubusercontent.com/93527060/153526094-279e8c3f-44ae-41e0-9bfc-ecb9bf50e5a9.JPG)
 
+<br>참고:<br>
+https://www.npmjs.com/package/express-rate-limit <br> https://lab.cliel.com/entry/nodejs-express-rate-limitDOS%EA%B3%B5%EA%B2%A9-%EB%B0%A9%EC%96%B4%ED%95%98%EA%B8%B0 <br> https://velog.io/@new_wisdom/Node.js-13-API-%EC%82%AC%EC%9A%A9%EB%9F%89-%EC%A0%9C%ED%95%9C-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0 <br> https://lgphone.tistory.com/98 <br>
