@@ -50,6 +50,6 @@ https://bactoria.github.io/2020/01/19/Nginx%EC%9D%98-limit_req-%EB%AA%A8%EB%93%8
 
 일차적으로 인증된 사용자 (토큰을 발급받은 사용자) 만 API를 사용할 수 있게 필터를 두더라도, 인증된 사용자가 과도한 API 사용을 하게 되면 API 서버에 무리가 갈 수 있다.<br> 따라서 일정 시간 내에 API를 사용할 수 있는 횟수를 제한하여 서버의 트래픽을 줄이는 것이 좋다. <br>
 그래서 우리는 nginx limit_req에 추가적으로 express에 요청되는 콜의 숫자를 제한하고자 한다. <br>
-Express용 기본 속도 제한 미들웨어인 express-rate-limit을 사용한다. <br> 우리는 1초에 15회로 제한하였다. <br> 추후 nginx limit_req와 맞추면 좋을 것으로 생각된다.<br>
+Express용 기본 속도 제한 미들웨어인 express-rate-limit을 사용한다. <br> 우리는 1초에 15회로 제한하였다. <br>추후 nginx limit_req와 맞추면 좋을 것으로 생각된다.<br>
 ![expressratelimit](https://user-images.githubusercontent.com/93527060/153526094-279e8c3f-44ae-41e0-9bfc-ecb9bf50e5a9.JPG)
 
