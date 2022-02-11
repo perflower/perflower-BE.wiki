@@ -22,18 +22,30 @@ HTTP 프로토콜은 서버에서 브라우저로 데이터를 전송할 때 데
 
 ### 3. 악의적인 외부 트래픽 차단
 rate limiting을 사용하는 이유는 다음과 같습니다.
+
 • Security : 동일 ip에 대한 반복적인 incoming connection을 제한해 brute force attack과 같은 공격을 방지 할 수 있습니다.
+
 • Shaping : server에 접근가능한 user를 restrict해 service의 priority를 관리할 수 있습니다.
+
 • Reliability : traffic spike를 방지해 server를 more reliable하게 관리할 수 있습니다.
+
 nginx에서 지원하는 limit_req 모듈을 사용하면, 동일한 IP 에서 과도한 요청이 유입될 때, 이를 제한할 수 있다.
+
 요청에 대하여 관리할 수 있는데 우리가 100r/s 로 rate를 설정했다고 치면 1초에 100개 요청만 받는다는 말입니다.
+
 만약 test를 위해서 1000개의 요청을 날렸다고 하면 제일 먼저 온 100개 요청 외에 다른 900개의 요청은 503 에러코드와 함께 즉시 reject 됩니다.
+
 우리는 429 code를 적용하였습니다. 429 error code : Too Many Requests
+
 그리고 rate limiting에 burst를 적용하였습니다.
+
 burst를 적용하면, rate limiting을 초과하는 connection을 즉시 reject하지 않고 wait하게 만들 수 있습니다.
+
 예를 들어 위사진, 아래 사진과 같이 burst 5를 정의하면, 100r/s를 초과하는 나머지 5 connection은 즉시 reject 되지 않고 
 해당 connection가 수행될 수 있을때까지 대기하게 됩니다.
+
 limit_req_zone $binary_remote_addr zone=name:10m rate=100r/s;(10m : 160,000 ip주소 저장가능, 100r/s : 초당 100 request)
+
 ![nginx limit req](https://user-images.githubusercontent.com/93527060/153523365-ebff3cb1-b976-4a08-a1a6-1b0d122c8e4f.JPG)
 
 
