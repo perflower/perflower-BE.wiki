@@ -46,4 +46,5 @@ limit_req_zone $binary_remote_addr zone=name:10m rate=100r/s;(10m : 160,000 ipì£
 https://findstar.pe.kr/2018/06/24/nginx-rate-limiting/ <br>
 https://minholee93.tistory.com/entry/Nginx-Rate-Limiting <br>
 https://semode.tistory.com/220 <br>
+https://bactoria.github.io/2020/01/19/Nginx%EC%9D%98-limit_req-%EB%AA%A8%EB%93%88-%EC%82%AC%EC%9A%A9%EA%B8%B0/
 
